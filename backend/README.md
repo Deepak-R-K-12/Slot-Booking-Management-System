@@ -1,49 +1,161 @@
-# Slot Booking Management System — Backend
+# Slot Booking Management System
 
-Backend-only starter built with Java 21, Spring Boot, Spring Security, JWT, MongoDB and Swagger UI. Frontend is intentionally not included.
+## 1. Project Overview
 
-## Requirements
-- JDK 21
-- Maven 3.9+ (or an IDE with Maven support)
-- MongoDB running locally, or a MongoDB connection string
+The Slot Booking Management System is a Spring Boot application that allows users to book available time slots and managers to manage slot availability.
 
-## Configuration
-Set environment variables before running:
-- `MONGODB_URI` — defaults to `mongodb://localhost:27017/slot_booking_db`
-- `JWT_SECRET` — replace the development default with a strong secret of at least 32 bytes
-- `JWT_EXPIRATION_MS` — defaults to `86400000`
+The application uses JWT authentication and MongoDB for secure authentication and data storage.
 
-## Run
+## 2. Technologies Used
+
+- Java 21
+- Spring Boot 3.4.12
+- Spring Security
+- JWT Authentication
+- MongoDB Atlas
+- Maven
+- Swagger UI
+- REST API
+
+## 3. User Roles
+
+### USER
+- Register and log in.
+- View available slots.
+- Book available slots.
+- View personal booking history.
+- Cancel their own bookings.
+
+### MANAGER
+- Log in.
+- Create new slots.
+- View all bookings.
+- Block and unblock slots.
+
+## 4. Main Features
+
+- JWT-based authentication.
+- Role-based authorization.
+- Secure password encryption.
+- MongoDB database integration.
+- Slot availability management.
+- Booking and cancellation.
+- Prevention of overlapping slots.
+- Prevention of duplicate confirmed bookings.
+- REST API documentation using Swagger.
+
+## 5. API Endpoints
+
+### Authentication Controller
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/auth/register` | Register a new user |
+| POST | `/api/auth/login` | User login |
+
+### Slot Controller
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/slots` | View available slots |
+| POST | `/api/slots` | Create a slot (MANAGER) |
+| PATCH | `/api/slots/{id}/availability` | Block or unblock a slot (MANAGER) |
+
+### Booking Controller
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/bookings/{slotId}` | Book a slot (USER) |
+| PATCH | `/api/bookings/{bookingId}/cancel` | Cancel own booking |
+| GET | `/api/bookings` | View all bookings (MANAGER) |
+| GET | `/api/bookings/my` | View personal booking history |
+
+## 6. Database
+
+Database: MongoDB Atlas
+
+Main collections:
+- users
+- slots
+- bookings
+
+Sensitive database credentials are configured using environment variables.
+
+## 7. Project Structure
+
+```text
+backend/
+├── src/
+│   └── main/
+│       ├── java/
+│       │   └── com/slotbooking/
+│       │       ├── config/
+│       │       ├── controller/
+│       │       ├── dto/
+│       │       ├── exception/
+│       │       ├── model/
+│       │       ├── repository/
+│       │       ├── security/
+│       │       └── service/
+│       └── resources/
+│           └── application.properties
+├── .gitignore
+├── pom.xml
+└── README.md
+```
+
+## 8. How to Run the Project
+
+### Prerequisites
+- Java 21
+- Maven
+- MongoDB Atlas account
+
+### Step 1: Clone the repository
+
 ```bash
+git clone https://github.com/Deepak-R-K-12/Slot-Booking-Management-System.git
+```
+
+### Step 2: Navigate to backend
+
+```bash
+cd Slot-Booking-Management-System/backend
+```
+
+### Step 3: Configure environment variables
+
+Set the following variables before starting the application:
+
+- `MONGODB_URI` – MongoDB Atlas connection string.
+- `JWT_SECRET` – A secure random JWT signing secret.
+- `JWT_EXPIRATION_MS` – JWT expiration time in milliseconds (optional; default is 86400000).
+
+Do not upload database credentials or JWT secrets to GitHub.
+
+### Step 4: Run the application
+
+```bash
+mvn clean install
 mvn spring-boot:run
 ```
-Swagger UI: http://localhost:8080/swagger-ui/index.html
-OpenAPI JSON: http://localhost:8080/v3/api-docs
 
-## API overview
-| Method | Endpoint | Access |
-|---|---|---|
-| POST | `/api/auth/register` | Public; creates USER account |
-| POST | `/api/auth/login` | Public |
-| GET | `/api/slots` | Public; lists future active slots |
-| POST | `/api/slots` | MANAGER |
-| PATCH | `/api/slots/{id}/availability?active=true` | MANAGER |
-| POST | `/api/bookings/{slotId}` | Authenticated user |
-| GET | `/api/bookings/my` | Authenticated user |
-| PATCH | `/api/bookings/{bookingId}/cancel` | Booking owner |
+The backend runs on:
 
-## Swagger testing
-1. Start the application and open Swagger UI.
-2. Register a user through `/api/auth/register`.
-3. Copy the returned JWT.
-4. Select **Authorize** and enter `Bearer <your-token>` (if the UI asks for the raw token, paste only the token).
-5. Use the secured endpoints. Public registration always assigns `USER`; never accept a role from the public registration payload.
+`http://localhost:8080`
 
-## Manager account
-There is deliberately no public manager self-registration endpoint. Create/promote a manager through a controlled administrative process in MongoDB or a future admin-only provisioning feature. Do not expose manager promotion to ordinary users.
+## 9. Swagger API Documentation
 
-## Git branches
-This project is prepared for three branches: `main`, `development`, and `features`. Use `features` for feature work, merge into `development` after testing, then merge tested releases into `main`.
+Swagger UI:
 
-## Important implementation note
-This is an initial working scaffold, not yet production-hardened. The booking service checks slot occupancy and a user's overlapping bookings, but concurrent requests can still race without an atomic reservation strategy/transaction or database-level locking. Add concurrency-safe booking before production deployment. Add integration tests, audit logging, pagination, and stronger error responses before final submission.
+http://localhost:8080/swagger-ui/index.html
+
+Use Swagger UI to test registration, login, slot management, and booking APIs.
+
+For protected endpoints, authorize using the JWT token returned by the login API.
+
+## 10. Conclusion
+
+The Slot Booking Management System provides a secure and efficient way to manage time slots and bookings. It uses Spring Boot, Spring Security, JWT, and MongoDB to provide authentication, role-based access, and reliable data persistence.
+
+**Project Type:** Full Stack Development Assignment – Backend
