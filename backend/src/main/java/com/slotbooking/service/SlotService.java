@@ -6,6 +6,7 @@ import java.util.List;
 import com.slotbooking.dto.CreateSlotRequest;
 import com.slotbooking.exception.ApiException;
 import com.slotbooking.model.Slot;
+import com.slotbooking.repository.BookingRepository;
 import com.slotbooking.repository.SlotRepository;
 
 import org.springframework.http.HttpStatus;
@@ -16,11 +17,14 @@ public class SlotService {
 
     private final SlotRepository slots;
 
-    public SlotService(SlotRepository slots) {
+    private final BookingRepository bookings;
+
+    public SlotService(SlotRepository slots, BookingRepository bookings) {
         this.slots = slots;
+        this.bookings = bookings;
     }
 
-    public Slot create(CreateSlotRequest r, String manager) {
+    public synchronized Slot create(CreateSlotRequest r, String manager) {
 
         if (!r.endTime().isAfter(r.startTime())) {
             throw new ApiException(
@@ -57,8 +61,15 @@ public class SlotService {
 
     public List<Slot> available() {
         return slots.findByActiveTrueAndStartTimeAfterOrderByStartTime(
-            LocalDateTime.now()
-        );
+                LocalDateTime.now()
+            ).stream()
+            .filter(s -> !bookings.existsBySlotIdAndStatus(s.getId(), "CONFIRMED"))
+            .toList();
+    }
+
+    // MANAGER: every slot, including blocked and booked ones
+    public List<Slot> all() {
+        return slots.findAll();
     }
 
     public Slot setActive(String id, boolean active) {

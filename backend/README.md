@@ -57,7 +57,8 @@ The application uses JWT authentication and MongoDB for secure authentication an
 
 | Method | Endpoint | Description |
 |---|---|---|
-| GET | `/api/slots` | View available slots |
+| GET | `/api/slots` | View available slots (logged in) |
+| GET | `/api/slots/all` | View all slots, including blocked and booked (MANAGER) |
 | POST | `/api/slots` | Create a slot (MANAGER) |
 | PATCH | `/api/slots/{id}/availability` | Block or unblock a slot (MANAGER) |
 
@@ -68,7 +69,7 @@ The application uses JWT authentication and MongoDB for secure authentication an
 | POST | `/api/bookings/{slotId}` | Book a slot (USER) |
 | PATCH | `/api/bookings/{bookingId}/cancel` | Cancel own booking |
 | GET | `/api/bookings` | View all bookings (MANAGER) |
-| GET | `/api/bookings/my` | View personal booking history |
+| GET | `/api/bookings/my` | View personal booking history (USER) |
 
 ## 6. Database
 
@@ -78,6 +79,36 @@ Main collections:
 - users
 - slots
 - bookings
+
+### users
+| Field | Type | Notes |
+|---|---|---|
+| _id | ObjectId | Primary key |
+| name | String | |
+| email | String | Unique, lowercase |
+| password | String | BCrypt hash |
+| role | String | `USER` or `MANAGER` |
+
+### slots
+| Field | Type | Notes |
+|---|---|---|
+| _id | ObjectId | Primary key |
+| title | String | |
+| startTime | Date | |
+| endTime | Date | Must be after startTime; slots cannot overlap |
+| active | Boolean | `false` means blocked |
+| createdBy | String | Manager's email |
+
+### bookings
+| Field | Type | Notes |
+|---|---|---|
+| _id | ObjectId | Primary key |
+| slotId | String | References `slots._id` |
+| userId | String | User's email (`users.email`) |
+| bookedAt | Date | |
+| status | String | `CONFIRMED` or `CANCELLED` |
+
+A slot can have only one `CONFIRMED` booking.
 
 Sensitive database credentials are configured using environment variables.
 
@@ -129,6 +160,9 @@ Set the following variables before starting the application:
 
 - `MONGODB_URI` – MongoDB Atlas connection string.
 - `JWT_SECRET` – A secure random JWT signing secret.
+- `MANAGER_EMAIL` and `MANAGER_PASSWORD` – create the first MANAGER account at startup.
+- `FRONTEND_URL` – allowed frontend origin (optional; default `http://localhost:3000`).
+- `APP_TIME_ZONE` – time zone for slot times (optional; default `Asia/Kolkata`).
 - `JWT_EXPIRATION_MS` – JWT expiration time in milliseconds (optional; default is 86400000).
 
 Do not upload database credentials or JWT secrets to GitHub.

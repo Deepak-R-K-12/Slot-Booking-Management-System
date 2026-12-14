@@ -26,11 +26,13 @@ public class BookingController {
     }
 
     @PostMapping("/{slotId}")
+    @PreAuthorize("hasRole('USER')")
     public Booking book(@PathVariable String slotId, Principal p) {
         return service.book(slotId, userId(p));
     }
 
     @GetMapping("/my")
+    @PreAuthorize("hasRole('USER')")
     public List<Booking> mine(Principal p) {
         return service.mine(userId(p));
     }
@@ -43,6 +45,7 @@ public class BookingController {
     }
 
     @PatchMapping("/{bookingId}/cancel")
+    @PreAuthorize("hasRole('USER')")
     public Booking cancel(@PathVariable String bookingId, Principal p) {
         return service.cancel(bookingId, userId(p));
     }
