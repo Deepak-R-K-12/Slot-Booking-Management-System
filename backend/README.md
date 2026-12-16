@@ -193,3 +193,11 @@ For protected endpoints, authorize using the JWT token returned by the login API
 The Slot Booking Management System provides a secure and efficient way to manage time slots and bookings. It uses Spring Boot, Spring Security, JWT, and MongoDB to provide authentication, role-based access, and reliable data persistence.
 
 **Project Type:** Full Stack Development Assignment – Backend
+
+
+## 11. Live Links
+
+- **Backend API:** https://slot-booking-management-system.onrender.com
+- **Swagger UI:** https://slot-booking-management-system.onrender.com/swagger-ui/index.html
+
+The backend runs on Render's free plan, so the first request after idle time may take about a minute.
