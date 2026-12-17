@@ -201,3 +201,15 @@ The Slot Booking Management System provides a secure and efficient way to manage
 - **Swagger UI:** https://slot-booking-management-system.onrender.com/swagger-ui/index.html
 
 The backend runs on Render's free plan, so the first request after idle time may take about a minute.
+## 12. Live Links
+
+- **Frontend:** https://slot-booking-management-frontend.vercel.app
+- **Backend API:** https://slot-booking-management-system.onrender.com
+- **Swagger UI:** https://slot-booking-management-system.onrender.com/swagger-ui/index.html
+
+## 13. Repositories
+
+- **Backend:** https://github.com/Deepak-R-K-12/Slot-Booking-Management-System
+- **Frontend:** https://github.com/Deepak-R-K-12/Slot-Booking-Management-Frontend
+
+The backend runs on a free plan, so the first request after idle time may take about a minute.
